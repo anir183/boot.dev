@@ -1,0 +1,74 @@
+Boot.Dev ToS
+
+All code and materials included in this repository comply to the terms of
+service outlined in https://www.boot.dev/terms
+
+Notable excerpts (as of 03 Dec 2026, please use the latest updated terms for
+reference):
+
+# Use of Site.
+    You represent that you are over the age of 18. We do not permit those 
+    under 18 to use the Site, except through a school account as described
+    in Section 15.
+    
+    You acknowledge that Boot.dev is the sole owner (or the licensee) of all
+    content on the Site, including, without limitation, all applicable
+    copyrights, patents, trademarks, trade secrets, logos, and other
+    intellectual property rights, as well as all text, images, graphics,
+    logos, audio, video, URLs, metadata and other material appearing on the
+    Site (the “Boot.dev Content”). The Site and the Boot.dev Content are protected
+    by the copyright and intellectual property laws of the United States and are
+    protected globally by similar laws and applicable international copyright treaties.
+    
+    You agree that your use of the Site and Boot.dev Content is for your own
+    personal and non-commercial use only (or, for school accounts, for your
+    school's educational program). Without limitation, you shall not use (and
+    you agree not to assist or allow anyone else to use) the Site and/or any
+    Boot.dev Content for any other purpose without our prior written approval.
+    This includes, without limitation, that you shall not reproduce, distribute,
+    display, modify, adapt, translate, prepare derivative works from, decompile,
+    reverse engineer, disassemble or otherwise attempt to derive source code from
+    the Site or Boot.dev Content for any reason including but not limited to:
+      (a) for any commercial use;
+      (b) for any text and data aggregation, analysis or mining;
+      (c) for any machine learning or artificial intelligence-related purposes
+          (including the training or development of such technologies); or
+      (d) with any machine learning and/or artificial intelligence technologies
+          to generate any data.
+    
+    You shall not use any service, software, device, tool, method, program, technique,
+    algorithm or process to circumvent any protection or technological measure that
+    controls access to the Site or Boot.dev Content in any way, including
+    circumventing any access controls of the Site.
+    
+    “Course Content” means the lessons, exercises, quizzes, projects, practice
+    challenges, solutions, starter code, tests, and lesson videos that make up
+    Boot.dev courses, whether you reach them through the Site, our APIs, or a
+    Boot.dev account, and whether or not they are free to read without a paid
+    membership. Except as allowed in the next paragraph, you shall not use any robot,
+    spider, crawler, scraper, headless browser, AI agent, or other automated means
+    to scrape, copy, download, or collect Course Content in bulk. You shall not use
+    Course Content, in whole or in part, to build a dataset, to train, fine-tune,
+    evaluate, or benchmark any machine learning model or artificial intelligence system,
+    or to create a competing educational product or service, and you shall not
+    provide Course Content to anyone else for those purposes.
+    
+    Search engines and AI tools that follow our robots.txt file may crawl, index,
+    and retrieve Course Content to show, quote, or summarize it in search results
+    or answers that cite and link back to the Site. They may not use Course Content
+    to train or fine-tune any model. Our robots.txt file, our TDM reservation
+    (/.well-known/tdmrep.json), and related signals are an express reservation of our
+    rights in Course Content against text and data mining, including under
+    Article 4(3) of EU Directive 2019/790 and any similar law. Any license to use Course
+    Content for AI training must be in a separate written agreement signed by Boot.dev.
+    To ask about one, email hello@boot.dev.
+    
+    The restrictions in this Section on text and data mining, machine learning, and
+    artificial intelligence do not apply to publicly available pages of the Site other
+    than Course Content, such as our home page, pricing page, course and path landing pages,
+    blog, and llms.txt. Search engines and AI tools that follow our robots.txt file may
+    access, index, summarize, cite, and learn from those pages.
+    
+    If you violate this Section, we may suspend or terminate your account without
+    refund, block your access to the Site, and pursue any other remedy available to us
+    under law. 
