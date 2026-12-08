@@ -49,5 +49,20 @@ int main(int argc, char *argv[]) {
     return EXIT_FAILURE;
   }
 
+  if(argc >= 3) {
+    FILE *report = fopen(argv[2], "w");
+    if(report == nullptr) {
+      fprintf(stderr, "Could not open report\n");
+      return EXIT_FAILURE;
+    }
+
+    int write_result = fprintf(report, "%d steps ready for launch\n", count);
+    int close_result = fclose(report);
+
+    if(write_result < 0 || close_result == EOF) {
+      fprintf(stderr, "Could not save report\n");
+    }
+  }
+
   return EXIT_SUCCESS;
 }
