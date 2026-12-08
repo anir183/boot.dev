@@ -4,7 +4,12 @@
 
 #include "checklist.h"
 
-int main(void) {
+int main(int argc, char *argv[]) {
+  if(argc >= 2 && strcmp(argv[1], "-h") == 0) {
+    printf("launch - just ask Egon how it works\n");
+    return EXIT_SUCCESS;
+  }
+
   int count = 0;
   char buffer[256];
 
