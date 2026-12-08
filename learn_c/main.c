@@ -1,17 +1,26 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "checklist.h"
 
 int main(void) {
-  const char *steps[] = {"Fuel the rocket", "Board the crew",
-                         "Start the countdown"};
-  int count = 3;
-  for (int i = 0; i < count; i++) {
-    print_step(i + 1, steps[i]);
+  int count = 0;
+  char buffer[256];
+
+  while (fgets(buffer, sizeof(buffer), stdin) != nullptr) {
+    size_t len = strlen(buffer);
+    if (len > 0 && buffer[len - 1] == '\n') {
+      buffer[len - 1] = '\0';
+    }
+
+    print_step(++count, buffer);
   }
 
-  printf("Final step: %s\n", steps[count- 1]);
+  if (ferror(stdin)) {
+    fprintf(stderr, "Failed to read input\n");
+    return EXIT_FAILURE;
+  }
 
   return EXIT_SUCCESS;
 }
