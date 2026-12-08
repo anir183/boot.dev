@@ -40,6 +40,7 @@ int main(int argc, char *argv[]) {
 
   if (input != stdin) {
     if (fclose(input) == EOF) {
+      perror("Closing input");
       return EXIT_FAILURE;
     }
   }
@@ -49,18 +50,23 @@ int main(int argc, char *argv[]) {
     return EXIT_FAILURE;
   }
 
-  if(argc >= 3) {
+  if (argc >= 3) {
     FILE *report = fopen(argv[2], "w");
-    if(report == nullptr) {
+    if (report == nullptr) {
       perror("Opening report");
       return EXIT_FAILURE;
     }
 
     int write_result = fprintf(report, "%d steps ready for launch\n", count);
-    int close_result = fclose(report);
-
-    if(write_result < 0 || close_result == EOF) {
+    if (write_result < 0) {
       perror("Saving report");
+      fclose(report);
+      return EXIT_FAILURE;
+    }
+
+    if (fclose(report) == EOF) {
+      perror("Closing report");
+      return EXIT_FAILURE;
     }
   }
 
