@@ -17,6 +17,11 @@ int main(void) {
     print_step(++count, buffer);
   }
 
+  if(count == 0) {
+    fprintf(stderr, "No launch steps\n");
+    return EXIT_FAILURE;
+  }
+
   if (ferror(stdin)) {
     fprintf(stderr, "Failed to read input\n");
     return EXIT_FAILURE;
