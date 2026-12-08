@@ -14,7 +14,7 @@ int main(int argc, char *argv[]) {
   if (argc >= 2) {
     input = fopen(argv[1], "r");
     if (input == nullptr) {
-      fprintf(stderr, "Could not open input\n");
+      perror("Opening input");
       return EXIT_FAILURE;
     }
   }
@@ -31,7 +31,7 @@ int main(int argc, char *argv[]) {
   }
 
   if (ferror(input)) {
-    fprintf(stderr, "Could not read input\n");
+    perror("Reading input");
     if (input != stdin) {
       fclose(input);
     }
@@ -52,7 +52,7 @@ int main(int argc, char *argv[]) {
   if(argc >= 3) {
     FILE *report = fopen(argv[2], "w");
     if(report == nullptr) {
-      fprintf(stderr, "Could not open report\n");
+      perror("Opening report");
       return EXIT_FAILURE;
     }
 
@@ -60,7 +60,7 @@ int main(int argc, char *argv[]) {
     int close_result = fclose(report);
 
     if(write_result < 0 || close_result == EOF) {
-      fprintf(stderr, "Could not save report\n");
+      perror("Saving report");
     }
   }
 
