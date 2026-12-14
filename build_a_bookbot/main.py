@@ -1,12 +1,13 @@
-from stats import get_word_count, get_char_counts
+import stats as s
 
 def main():
     book_text = get_book_text("./books/frankenstein.txt")
-    word_count =  get_word_count(book_text)
-    char_counts = get_char_counts(book_text)
+    word_count =  s.get_word_count(book_text)
+    char_counts = s.get_char_counts(book_text)
+    sorted_char_sets = s.chars_dict_to_sorted_list(char_counts)
 
     print(f"Found {word_count} total words")
-    print(char_counts)
+    print(sorted_char_sets)
 
 
 def get_book_text(file_path: str) -> str:
