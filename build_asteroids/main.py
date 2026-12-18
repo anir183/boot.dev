@@ -27,6 +27,8 @@ def main():
                 case _:
                     pass
 
+        player.update(del_time)
+
         _ = screen.fill(BG_COLOR)
         player.draw(screen)
 

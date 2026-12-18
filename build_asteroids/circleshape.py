@@ -19,6 +19,7 @@ class CircleShape(pygame.sprite.Sprite):
 
     def draw(self, screen: pygame.Surface) -> None:
         _ = screen
+        # must override
 
     @override
     def update(self, dt: float) -> None:

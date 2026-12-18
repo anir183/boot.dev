@@ -3,7 +3,7 @@ from typing import override
 import pygame
 
 from circleshape import CircleShape
-from constants import LINE_WIDTH, PLAYER_COLOR, PLAYER_RADIUS
+from constants import LINE_WIDTH, PLAYER_COLOR, PLAYER_RADIUS, PLAYER_TURN_SPEED
 
 
 class Player(CircleShape):
@@ -21,11 +21,18 @@ class Player(CircleShape):
         c = self.position - forward * self.radius + right
         return [a, b, c]
 
+    def rotate(self, del_time: float) -> None:
+        self.rotation += PLAYER_TURN_SPEED * del_time
+
     @override
     def draw(self, screen: pygame.Surface) -> None:
-        _ = pygame.draw.polygon(
-            screen,
-            PLAYER_COLOR,
-            self.triangle(),
-            LINE_WIDTH
-        )
+        _ = pygame.draw.polygon(screen, PLAYER_COLOR, self.triangle(), LINE_WIDTH)
+
+    @override
+    def update(self, dt: float) -> None:
+        keys = pygame.key.get_pressed()
+
+        if keys[pygame.K_a]:
+            self.rotate(-dt)
+        if keys[pygame.K_d]:
+            self.rotate(dt)
