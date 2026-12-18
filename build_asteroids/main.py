@@ -1,6 +1,6 @@
 import pygame
 
-from constants import SCREEN_HEIGHT, SCREEN_WIDTH, FPS
+from constants import BG_COLOR, FPS, SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state
 
 
@@ -9,7 +9,7 @@ def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
 
     clock = pygame.time.Clock()
-    dt = 0.0
+    del_time = 0.0
 
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     print(f"Screen width: {SCREEN_WIDTH}")
@@ -18,13 +18,16 @@ def main():
     while True:
         log_state()
         for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                return
+            match event.type:
+                case pygame.QUIT:
+                    return
+                case _:
+                    pass
 
-        _ = screen.fill("black")
+        _ = screen.fill(BG_COLOR)
         pygame.display.flip()
 
-        dt = clock.tick(FPS) / 1000
+        del_time = clock.tick(FPS) / 1000
 
 
 if __name__ == "__main__":
