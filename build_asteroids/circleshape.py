@@ -4,11 +4,11 @@ import pygame
 
 # Base class for game objects
 class CircleShape(pygame.sprite.Sprite):
-    containers: tuple[pygame.sprite.Group[Any], ...]  # pyright: ignore[reportExplicitAny]
+    containers: tuple[pygame.sprite.Group, ...]  # pyright: ignore[reportMissingTypeArgument]
 
     def __init__(self, x: float, y: float, radius: float) -> None:
         if hasattr(self, "containers"):
-            super().__init__(*self.containers)
+            super().__init__(*self.containers) # pyright: ignore[reportUnknownMemberType, reportUnknownArgumentType]
         else:
             super().__init__()
 

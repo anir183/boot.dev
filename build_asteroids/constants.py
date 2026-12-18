@@ -3,3 +3,5 @@ SCREEN_HEIGHT = 720
 
 FPS = 60
 BG_COLOR = "black"
+
+PLAYER_RADIUS = 20
