@@ -16,7 +16,11 @@ def main():
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
 
-    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    updatable = pygame.sprite.Group() # pyright: ignore[reportUnknownVariableType]
+    drawable = pygame.sprite.Group() # pyright: ignore[reportUnknownVariableType]
+
+    Player.containers = (updatable, drawable)
+    _ = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
     while True:
         log_state()
@@ -27,10 +31,11 @@ def main():
                 case _:
                     pass
 
-        player.update(del_time)
+        updatable.update(del_time)
 
         _ = screen.fill(BG_COLOR)
-        player.draw(screen)
+        for sprite in drawable: # pyright: ignore[reportUnknownVariableType]
+            sprite.draw(screen) # pyright: ignore[reportUnknownMemberType]
 
         pygame.display.flip()
 
