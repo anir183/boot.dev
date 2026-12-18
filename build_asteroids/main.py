@@ -55,7 +55,7 @@ def main():
                 if asteroid.collides_with(shot):  # pyright: ignore[reportUnknownMemberType]
                     log_event("asteroid_shot")
                     shot.kill()  # pyright: ignore[reportUnknownMemberType]
-                    asteroid.kill()  # pyright: ignore[reportUnknownMemberType]
+                    asteroid.split()  # pyright: ignore[reportUnknownMemberType]
 
         _ = screen.fill(BG_COLOR)
         for drawable in drawables:  # pyright: ignore[reportUnknownVariableType]
