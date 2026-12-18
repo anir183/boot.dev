@@ -7,6 +7,7 @@ from asteroidfield import AsteroidField
 from constants import BG_COLOR, FPS, SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_event, log_state
 from player import Player
+from shot import Shot
 
 
 def main():
@@ -20,13 +21,15 @@ def main():
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
 
-    updatable = pygame.sprite.Group()  # pyright: ignore[reportUnknownVariableType]
-    drawable = pygame.sprite.Group()  # pyright: ignore[reportUnknownVariableType]
+    updatables = pygame.sprite.Group()  # pyright: ignore[reportUnknownVariableType]
+    drawables = pygame.sprite.Group()  # pyright: ignore[reportUnknownVariableType]
     asteroids = pygame.sprite.Group()  # pyright: ignore[reportUnknownVariableType]
+    shots = pygame.sprite.Group()  # pyright: ignore[reportUnknownVariableType]
 
-    Player.containers = (updatable, drawable)
-    Asteroid.containers = (asteroids, updatable, drawable)
-    AsteroidField.containers = updatable
+    Player.containers = (updatables, drawables)
+    Asteroid.containers = (asteroids, updatables, drawables)
+    AsteroidField.containers = updatables
+    Shot.containers = (shots, updatables, drawables)
 
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     _ = AsteroidField()
@@ -40,7 +43,7 @@ def main():
                 case _:
                     pass
 
-        updatable.update(del_time)
+        updatables.update(del_time)
 
         for asteroid in asteroids:  # pyright: ignore[reportUnknownVariableType]
             if not asteroid.collides_with(player):  # pyright: ignore[reportUnknownMemberType]
@@ -51,8 +54,8 @@ def main():
             sys.exit()
 
         _ = screen.fill(BG_COLOR)
-        for sprite in drawable:  # pyright: ignore[reportUnknownVariableType]
-            sprite.draw(screen)  # pyright: ignore[reportUnknownMemberType]
+        for drawable in drawables:  # pyright: ignore[reportUnknownVariableType]
+            drawable.draw(screen)  # pyright: ignore[reportUnknownMemberType]
 
         pygame.display.flip()
 

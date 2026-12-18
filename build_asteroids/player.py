@@ -7,9 +7,11 @@ from constants import (
     LINE_WIDTH,
     PLAYER_COLOR,
     PLAYER_RADIUS,
+    PLAYER_SHOOT_SPEED,
     PLAYER_SPEED,
     PLAYER_TURN_SPEED,
 )
+from shot import Shot
 
 
 class Player(CircleShape):
@@ -37,6 +39,10 @@ class Player(CircleShape):
     def rotate(self, del_time: float) -> None:
         self.rotation += PLAYER_TURN_SPEED * del_time
 
+    def shoot(self) -> None:
+        shot = Shot(self.position.x, self.position.y)
+        shot.velocity = pygame.Vector2(0, 1).rotate(self.rotation) * PLAYER_SHOOT_SPEED
+
     @override
     def draw(self, screen: pygame.Surface) -> None:
         _ = pygame.draw.polygon(screen, PLAYER_COLOR, self.triangle(), LINE_WIDTH)
@@ -53,3 +59,5 @@ class Player(CircleShape):
             self.rotate(-dt)
         if keys[pygame.K_d]:
             self.rotate(dt)
+        if keys[pygame.K_SPACE]:
+            self.shoot()
