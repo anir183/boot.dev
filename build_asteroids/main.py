@@ -46,12 +46,16 @@ def main():
         updatables.update(del_time)
 
         for asteroid in asteroids:  # pyright: ignore[reportUnknownVariableType]
-            if not asteroid.collides_with(player):  # pyright: ignore[reportUnknownMemberType]
-                continue
+            if asteroid.collides_with(player):  # pyright: ignore[reportUnknownMemberType]
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
 
-            log_event("player_hit")
-            print("Game over!")
-            sys.exit()
+            for shot in shots:  # pyright: ignore[reportUnknownVariableType]
+                if asteroid.collides_with(shot):  # pyright: ignore[reportUnknownMemberType]
+                    log_event("asteroid_shot")
+                    shot.kill()  # pyright: ignore[reportUnknownMemberType]
+                    asteroid.kill()  # pyright: ignore[reportUnknownMemberType]
 
         _ = screen.fill(BG_COLOR)
         for drawable in drawables:  # pyright: ignore[reportUnknownVariableType]
