@@ -3,11 +3,12 @@ from typing import override
 import pygame
 
 from circleshape import CircleShape
-from constants import LINE_WIDTH, PLAYER_COLOR, PLAYER_RADIUS, PLAYER_TURN_SPEED
+from constants import LINE_WIDTH, PLAYER_COLOR, PLAYER_RADIUS, PLAYER_SPEED, PLAYER_TURN_SPEED
 
 
 class Player(CircleShape):
     rotation: float
+    position: pygame.Vector2
 
     def __init__(self, x: float, y: float):
         super().__init__(x, y, PLAYER_RADIUS)
@@ -21,6 +22,12 @@ class Player(CircleShape):
         c = self.position - forward * self.radius + right
         return [a, b, c]
 
+    def move(self, del_time: float) -> None:
+        unit_vector = pygame.Vector2(0, 1)
+        rotation_vector = unit_vector.rotate(self.rotation)
+        directional_speed_vector = rotation_vector * PLAYER_SPEED * del_time
+        self.position += directional_speed_vector
+
     def rotate(self, del_time: float) -> None:
         self.rotation += PLAYER_TURN_SPEED * del_time
 
@@ -32,6 +39,10 @@ class Player(CircleShape):
     def update(self, dt: float) -> None:
         keys = pygame.key.get_pressed()
 
+        if keys[pygame.K_w]:
+            self.move(dt)
+        if keys[pygame.K_s]:
+            self.move(-dt)
         if keys[pygame.K_a]:
             self.rotate(-dt)
         if keys[pygame.K_d]:
