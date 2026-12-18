@@ -1,9 +1,11 @@
+import sys
+
 import pygame
 
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from constants import BG_COLOR, FPS, SCREEN_HEIGHT, SCREEN_WIDTH
-from logger import log_state
+from logger import log_event, log_state
 from player import Player
 
 
@@ -24,9 +26,9 @@ def main():
 
     Player.containers = (updatable, drawable)
     Asteroid.containers = (asteroids, updatable, drawable)
-    AsteroidField.containers = (updatable)
+    AsteroidField.containers = updatable
 
-    _ = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     _ = AsteroidField()
 
     while True:
@@ -39,6 +41,14 @@ def main():
                     pass
 
         updatable.update(del_time)
+
+        for asteroid in asteroids:  # pyright: ignore[reportUnknownVariableType]
+            if not asteroid.collides_with(player):  # pyright: ignore[reportUnknownMemberType]
+                continue
+
+            log_event("player_hit")
+            print("Game over!")
+            sys.exit()
 
         _ = screen.fill(BG_COLOR)
         for sprite in drawable:  # pyright: ignore[reportUnknownVariableType]
