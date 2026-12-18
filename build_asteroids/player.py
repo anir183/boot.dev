@@ -3,7 +3,13 @@ from typing import override
 import pygame
 
 from circleshape import CircleShape
-from constants import LINE_WIDTH, PLAYER_COLOR, PLAYER_RADIUS, PLAYER_SPEED, PLAYER_TURN_SPEED
+from constants import (
+    LINE_WIDTH,
+    PLAYER_COLOR,
+    PLAYER_RADIUS,
+    PLAYER_SPEED,
+    PLAYER_TURN_SPEED,
+)
 
 
 class Player(CircleShape):

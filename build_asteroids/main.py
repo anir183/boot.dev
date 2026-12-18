@@ -1,5 +1,7 @@
 import pygame
 
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 from constants import BG_COLOR, FPS, SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state
 from player import Player
@@ -16,11 +18,16 @@ def main():
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
 
-    updatable = pygame.sprite.Group() # pyright: ignore[reportUnknownVariableType]
-    drawable = pygame.sprite.Group() # pyright: ignore[reportUnknownVariableType]
+    updatable = pygame.sprite.Group()  # pyright: ignore[reportUnknownVariableType]
+    drawable = pygame.sprite.Group()  # pyright: ignore[reportUnknownVariableType]
+    asteroids = pygame.sprite.Group()  # pyright: ignore[reportUnknownVariableType]
 
     Player.containers = (updatable, drawable)
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = (updatable)
+
     _ = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    _ = AsteroidField()
 
     while True:
         log_state()
@@ -34,8 +41,8 @@ def main():
         updatable.update(del_time)
 
         _ = screen.fill(BG_COLOR)
-        for sprite in drawable: # pyright: ignore[reportUnknownVariableType]
-            sprite.draw(screen) # pyright: ignore[reportUnknownMemberType]
+        for sprite in drawable:  # pyright: ignore[reportUnknownVariableType]
+            sprite.draw(screen)  # pyright: ignore[reportUnknownMemberType]
 
         pygame.display.flip()
 
