@@ -1,4 +1,5 @@
-from typing import Any, override
+from typing import override
+
 import pygame
 
 
@@ -8,7 +9,7 @@ class CircleShape(pygame.sprite.Sprite):
 
     def __init__(self, x: float, y: float, radius: float) -> None:
         if hasattr(self, "containers"):
-            super().__init__(*self.containers) # pyright: ignore[reportUnknownMemberType, reportUnknownArgumentType]
+            super().__init__(*self.containers)  # pyright: ignore[reportUnknownMemberType, reportUnknownArgumentType]
         else:
             super().__init__()
 
@@ -16,9 +17,8 @@ class CircleShape(pygame.sprite.Sprite):
         self.velocity: pygame.Vector2 = pygame.Vector2(0, 0)
         self.radius: float = radius
 
-    def draw(self, _: pygame.Surface) -> None:
-        # must override
-        pass
+    def draw(self, screen: pygame.Surface) -> None:
+        _ = screen
 
     @override
     def update(self, dt: float) -> None:

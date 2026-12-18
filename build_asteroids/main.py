@@ -2,6 +2,7 @@ import pygame
 
 from constants import BG_COLOR, FPS, SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state
+from player import Player
 
 
 def main():
@@ -15,6 +16,8 @@ def main():
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
 
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+
     while True:
         log_state()
         for event in pygame.event.get():
@@ -25,9 +28,12 @@ def main():
                     pass
 
         _ = screen.fill(BG_COLOR)
+        player.draw(screen)
+
         pygame.display.flip()
 
         del_time = clock.tick(FPS) / 1000
+        _ = del_time
 
 
 if __name__ == "__main__":

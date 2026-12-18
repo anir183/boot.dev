@@ -5,3 +5,5 @@ FPS = 60
 BG_COLOR = "black"
 
 PLAYER_RADIUS = 20
+PLAYER_COLOR = "white"
+LINE_WIDTH = 2
