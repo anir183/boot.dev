@@ -25,6 +25,14 @@ def main():
             }
         ],
     )
+
+    if response.usage is None:
+        raise RuntimeError("could not retrieve api token usage")
+
+    print("Prompt tokens: " + str(response.usage.prompt_tokens))
+    print("Response tokens: " + str(response.usage.completion_tokens))
+
+    print("Response:")
     print(response.choices[0].message.content)
 
 
