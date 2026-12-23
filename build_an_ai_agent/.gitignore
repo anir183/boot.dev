@@ -1,1 +1,21 @@
-/**/*.env
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pygame / OS artifacts
+.DS_Store
+Thumbs.db
+
+# Distribution / packaging (if used later)
+build/
+dist/
+*.egg-info/
+
+# Environment variables / local secrets
+.env
