@@ -1,8 +1,10 @@
-import os
 import argparse
+import os
+from collections.abc import Iterable
 
 from dotenv import load_dotenv
 from openai import OpenAI
+from openai.types.chat import ChatCompletionMessageParam
 
 
 def main():
@@ -21,14 +23,22 @@ def main():
         api_key=api_key,
     )
 
+    messages: Iterable[ChatCompletionMessageParam] = [
+        {
+            "role": "user",
+            "content": args.user_prompt,  # pyright: ignore[reportAny]
+        }
+    ]
+
+    generate_content(client, messages)
+
+
+def generate_content(
+    client: OpenAI, messages: Iterable[ChatCompletionMessageParam]
+) -> None:
     response = client.chat.completions.create(
         model="openrouter/free",
-        messages=[
-            {
-                "role": "user",
-                "content": args.user_prompt # pyright: ignore[reportAny]
-            }
-        ],
+        messages=messages,
     )
 
     if response.usage is None:
