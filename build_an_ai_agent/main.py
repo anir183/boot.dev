@@ -4,7 +4,7 @@ from collections.abc import Iterable
 
 from dotenv import load_dotenv
 from openai import OpenAI
-from openai.types.chat import ChatCompletionMessageParam
+from openai.types.chat import ChatCompletion, ChatCompletionMessageParam
 
 
 def main():
@@ -15,7 +15,12 @@ def main():
         raise Exception("could not load openrouter api key")
 
     parser = argparse.ArgumentParser(description="ChatGippity")
+
     _ = parser.add_argument("user_prompt", type=str, help="User prompt")
+    _ = parser.add_argument(
+        "--verbose", action="store_true", help="Enable verbose output"
+    )
+
     args = parser.parse_args()
 
     client = OpenAI(
@@ -30,12 +35,13 @@ def main():
         }
     ]
 
-    generate_content(client, messages)
+    response = generate_content(client, messages)
+    print_response(args.user_prompt, response, args.verbose) # pyright: ignore[reportAny]
 
 
 def generate_content(
     client: OpenAI, messages: Iterable[ChatCompletionMessageParam]
-) -> None:
+) -> ChatCompletion:
     response = client.chat.completions.create(
         model="openrouter/free",
         messages=messages,
@@ -44,8 +50,16 @@ def generate_content(
     if response.usage is None:
         raise RuntimeError("could not retrieve api token usage")
 
-    print("Prompt tokens: " + str(response.usage.prompt_tokens))
-    print("Response tokens: " + str(response.usage.completion_tokens))
+    return response
+
+
+def print_response(user_prompt: str, response: ChatCompletion, is_verbose: bool) -> None:
+    assert(response.usage is not None)
+
+    if is_verbose:
+        print("User prompt: " + user_prompt)
+        print("Prompt tokens: " + str(response.usage.prompt_tokens))
+        print("Response tokens: " + str(response.usage.completion_tokens))
 
     print("Response:")
     print(response.choices[0].message.content)
