@@ -1,7 +1,27 @@
 import os
 
+from openai.types.chat import ChatCompletionToolUnionParam
+
 from config import MAX_CHARS
 from functions.is_in_working_dir import is_in_working_dir
+
+schema_get_file_content: ChatCompletionToolUnionParam = {
+    "type": "function",
+    "function": {
+        "name": "get_file_content",
+        "description": "Reads the content of a file relative to the working directory upto a maximum of 10,000 characters.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "File path to read from, relative to the working directory",
+                },
+            },
+            "required": ["file_path"],
+        },
+    },
+}
 
 
 def get_file_content(working_dir: str, file_path: str) -> str:

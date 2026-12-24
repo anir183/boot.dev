@@ -1,6 +1,30 @@
 import os
 
+from openai.types.chat import ChatCompletionToolUnionParam
+
 from functions.is_in_working_dir import is_in_working_dir
+
+schema_write_file: ChatCompletionToolUnionParam = {
+    "type": "function",
+    "function": {
+        "name": "write_file",
+        "description": "Write some content to given file path, relative to the working directory",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "File path to write to, relative to the working directory (parent directories are automatically created if they dont already exist)",
+                },
+                "content": {
+                    "type": "string",
+                    "description": "Text / Content to write to the file",
+                },
+            },
+            "required": ["file_path", "content"],
+        },
+    },
+}
 
 
 def write_file(working_dir: str, file_path: str, content: str) -> str:
