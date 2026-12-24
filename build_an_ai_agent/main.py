@@ -1,5 +1,4 @@
 import argparse
-import json
 import os
 from collections.abc import Iterable
 
@@ -12,10 +11,7 @@ from openai.types.chat import (
     ChatCompletionToolUnionParam,
 )
 
-from functions.get_file_content import schema_get_file_content
-from functions.get_files_info import schema_get_files_info
-from functions.run_python_file import schema_run_python_file
-from functions.write_file import schema_write_file
+from call_functions import available_tools, call_function
 from prompts import system_prompt
 
 
@@ -45,15 +41,8 @@ def main():
         {"role": "user", "content": args.user_prompt},  # pyright: ignore[reportAny]
     ]
 
-    available_tools: Iterable[ChatCompletionToolUnionParam] = [
-        schema_get_files_info,
-        schema_get_file_content,
-        schema_write_file,
-        schema_run_python_file,
-    ]
-
     response = generate_content(client, messages, available_tools)
-    tool_calls(response.choices[0].message.tool_calls)
+    call_tools(response.choices[0].message.tool_calls, args.verbose)  # pyright: ignore[reportAny]
     print_response(args.user_prompt, response, args.verbose)  # pyright: ignore[reportAny]
 
 
@@ -72,13 +61,19 @@ def generate_content(
     return response
 
 
-def tool_calls(tool_calls: list[ChatCompletionMessageToolCallUnion] | None) -> None:
-    if tool_calls is None:
+def call_tools(
+    tool_calls: list[ChatCompletionMessageToolCallUnion] | None, is_verbose: bool
+) -> None:
+    if tool_calls is None or len(tool_calls) <= 0:
         return
 
     for tool_call in tool_calls:
-        function_args = json.loads(tool_call.function.arguments or "{}")  # pyright: ignore[reportAny, reportUnknownMemberType, reportUnknownArgumentType, reportAttributeAccessIssue]
-        print(f"Calling function: {tool_call.function.name}({function_args})")  # pyright: ignore[reportUnknownMemberType, reportAttributeAccessIssue]
+        tool_result = call_function(tool_call, is_verbose)
+        if len(tool_result) <= 0:
+            raise Exception("Tool result should have non-empty content string")
+
+        if is_verbose:
+            print(f"-> {tool_result['content']}")
 
 
 def print_response(
