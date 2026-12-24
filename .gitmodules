@@ -4,3 +4,6 @@
 [submodule "build_asteroids"]
 	path = build_asteroids
 	url = https://github.com/anir183/asteroids.py.git
+[submodule "build_an_ai_agent"]
+	path = build_an_ai_agent
+	url = https://github.com/anir183/chatgippity.py.git
