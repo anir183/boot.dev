@@ -1,27 +1,20 @@
 import os
 
+from functions.is_in_working_dir import is_in_working_dir
+
 
 def get_files_info(working_dir: str, dir: str = ".") -> str:
-    try:
-        abs_working_dir = os.path.abspath(working_dir)
-        target_dir = os.path.normpath(os.path.join(abs_working_dir, dir))
+    success, result = is_in_working_dir(working_dir, dir, "list")
+    if not success:
+        return result
 
-        if not os.path.isdir(target_dir):
-            return f'Error: "{dir}" is not a directory'
-
-        is_target_dir_valid = (
-            os.path.commonpath([abs_working_dir, target_dir]) == abs_working_dir
-        )
-
-        if not is_target_dir_valid:
-            return f'Error: Cannot list "{dir}" as it is outside the permitted working directory'
-
-        # return f'Success: "{dir}" is within the working directory'
-    except Exception as e:
-        return f"Error: Failed to validate directory. {e}"
+    target_dir = result
 
     file_info: list[str] = []
     try:
+        if not os.path.isdir(target_dir):
+            return f'Error: "{dir}" is not a directory'
+
         for name in os.listdir(target_dir):
             path = os.path.join(target_dir, name)
             size = os.path.getsize(path)
