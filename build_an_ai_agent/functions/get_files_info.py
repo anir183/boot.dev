@@ -1,6 +1,25 @@
 import os
 
+from openai.types.chat import ChatCompletionToolUnionParam
+
 from functions.is_in_working_dir import is_in_working_dir
+
+schema_get_files_info: ChatCompletionToolUnionParam = {
+    "type": "function",
+    "function": {
+        "name": "get_files_info",
+        "description": "Lists files in a specified directory relative to the working directory, providing file size and directory status",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "directory": {
+                    "type": "string",
+                    "description": "Directory path to list files from, relative to the working directory (default is the working directory itself)",
+                },
+            },
+        },
+    },
+}
 
 
 def get_files_info(working_dir: str, dir: str = ".") -> str:

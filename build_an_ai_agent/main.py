@@ -1,11 +1,18 @@
 import argparse
+import json
 import os
 from collections.abc import Iterable
 
 from dotenv import load_dotenv
 from openai import OpenAI
-from openai.types.chat import ChatCompletion, ChatCompletionMessageParam
+from openai.types.chat import (
+    ChatCompletion,
+    ChatCompletionMessageParam,
+    ChatCompletionMessageToolCallUnion,
+    ChatCompletionToolUnionParam,
+)
 
+from functions.get_files_info import schema_get_files_info
 from prompts import system_prompt
 
 
@@ -35,22 +42,37 @@ def main():
         {"role": "user", "content": args.user_prompt},  # pyright: ignore[reportAny]
     ]
 
-    response = generate_content(client, messages)
+    available_tools: Iterable[ChatCompletionToolUnionParam] = [
+        schema_get_files_info,
+    ]
+
+    response = generate_content(client, messages, available_tools)
+    tool_calls(response.choices[0].message.tool_calls)
     print_response(args.user_prompt, response, args.verbose)  # pyright: ignore[reportAny]
 
 
 def generate_content(
-    client: OpenAI, messages: Iterable[ChatCompletionMessageParam]
+    client: OpenAI,
+    messages: Iterable[ChatCompletionMessageParam],
+    available_tools: Iterable[ChatCompletionToolUnionParam],
 ) -> ChatCompletion:
     response = client.chat.completions.create(
-        model="openrouter/free",
-        messages=messages,
+        model="openrouter/free", messages=messages, tools=available_tools
     )
 
     if response.usage is None:
         raise RuntimeError("could not retrieve api token usage")
 
     return response
+
+
+def tool_calls(tool_calls: list[ChatCompletionMessageToolCallUnion] | None) -> None:
+    if tool_calls is None:
+        return
+
+    for tool_call in tool_calls:
+        function_args = json.loads(tool_call.function.arguments or "{}")  # pyright: ignore[reportAny, reportUnknownMemberType, reportUnknownArgumentType, reportAttributeAccessIssue]
+        print(f"Calling function: {tool_call.function.name}({function_args})")  # pyright: ignore[reportUnknownMemberType, reportAttributeAccessIssue]
 
 
 def print_response(
