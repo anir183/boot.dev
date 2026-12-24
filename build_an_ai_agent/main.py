@@ -11,7 +11,7 @@ from openai.types.chat import (
     ChatCompletionToolUnionParam,
 )
 
-from call_functions import available_tools, call_function
+from call_functions import ToolResult, available_tools, call_function
 from prompts import system_prompt
 
 
@@ -41,9 +41,22 @@ def main():
         {"role": "user", "content": args.user_prompt},  # pyright: ignore[reportAny]
     ]
 
-    response = generate_content(client, messages, available_tools)
-    call_tools(response.choices[0].message.tool_calls, args.verbose)  # pyright: ignore[reportAny]
-    print_response(args.user_prompt, response, args.verbose)  # pyright: ignore[reportAny]
+    success = False
+    for _ in range(20):
+        response = generate_content(client, messages, available_tools)
+        message = response.choices[0].message
+        tool_results = call_tools(message.tool_calls, args.verbose)  # pyright: ignore[reportAny]
+        print_response(args.user_prompt, response, args.verbose)  # pyright: ignore[reportAny]
+        messages.append(message)  # pyright: ignore[reportArgumentType]
+        if tool_results is not None:
+            messages.extend(tool_results)  # pyright: ignore[reportArgumentType]
+        else:
+            success = True
+            break
+
+    if not success:
+        print("Error: Could not resolve request within 20 model interations.")
+        exit(1)
 
 
 def generate_content(
@@ -63,10 +76,11 @@ def generate_content(
 
 def call_tools(
     tool_calls: list[ChatCompletionMessageToolCallUnion] | None, is_verbose: bool
-) -> None:
+) -> list[dict[str, object]] | None:
     if tool_calls is None or len(tool_calls) <= 0:
         return
 
+    tool_results: list[dict[str, object]] = []
     for tool_call in tool_calls:
         tool_result = call_function(tool_call, is_verbose)
         if len(tool_result) <= 0:
@@ -74,6 +88,10 @@ def call_tools(
 
         if is_verbose:
             print(f"-> {tool_result['content']}")
+
+        tool_results.append(dict(tool_result))
+
+    return tool_results
 
 
 def print_response(
@@ -86,8 +104,9 @@ def print_response(
         print("Prompt tokens: " + str(response.usage.prompt_tokens))
         print("Response tokens: " + str(response.usage.completion_tokens))
 
-    print("Response:")
-    print(response.choices[0].message.content)
+    if response.choices[0].message.content is not None:
+        print("Response:")
+        print(response.choices[0].message.content)
 
 
 if __name__ == "__main__":
